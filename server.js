@@ -7,7 +7,9 @@ const mongoose = require("mongoose");
 const app = express();
 
 // Allow the frontend (any origin) to call this API, and read JSON bodies
-app.use(cors());
+app.use(cors(
+  {origin: process.env.CLIENT_URL,}
+));
 app.use(express.json());
 
 // Connect to MongoDB Atlas. On Vercel each request may start a fresh
